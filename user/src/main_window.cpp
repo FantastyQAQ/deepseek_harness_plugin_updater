@@ -526,6 +526,10 @@ void MainWindow::setup_log_panel(QSplitter *splitter)
     m_logEdit->setPlaceholderText(QStringLiteral("操作日志会显示在这里"));
     // 日志常驻可见：给一个最小高度，拖分栏条时不会被压到看不见
     m_logEdit->setMinimumHeight(90);
+    // 右键菜单：在 QTextEdit 自带的复制/全选之外追加「清除输出」
+    m_logEdit->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(m_logEdit, &QTextEdit::customContextMenuRequested,
+            this, &MainWindow::on_log_context_menu);
     lay->addWidget(m_logEdit);
 
     panel->setMinimumHeight(130);
@@ -597,6 +601,34 @@ void MainWindow::append_log(const QString &text, const QColor &color)
                             doc->blockCount() - kMaxLogBlocks);
         cursor.removeSelectedText();
     }
+}
+
+// ===== 日志右键菜单 =====
+
+/**
+ * @brief       弹出日志面板右键菜单
+ *
+ * @param[in]   {pos} const QPoint& 右键点击位置（视口坐标）
+ * @return      none
+ * @doxygen_sig_fp ea26fb57254b8cdd
+ */
+void MainWindow::on_log_context_menu(const QPoint &pos)
+{
+    // QTextEdit 是 QAbstractScrollArea 子类，pos 已是视口坐标，可直接交给标准菜单；
+    // 标准菜单保留了只读状态下的「复制」「全选」，避免自定义菜单丢掉原有能力
+    QMenu *menu = m_logEdit->createStandardContextMenu(pos);
+
+    menu->addSeparator();
+    QAction *clearAction = menu->addAction(QStringLiteral("清除输出"));
+    // 日志为空时清除没有意义，置灰更直观
+    clearAction->setEnabled(!m_logEdit->document()->isEmpty());
+    connect(clearAction, &QAction::triggered, this, [this]() {
+        // 清空全部块，占位提示会自动重新出现
+        m_logEdit->clear();
+    });
+
+    menu->setAttribute(Qt::WA_DeleteOnClose);
+    menu->popup(m_logEdit->viewport()->mapToGlobal(pos));
 }
 
 // ===== 工具栏动作 =====

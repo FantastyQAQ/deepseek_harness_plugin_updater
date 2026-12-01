@@ -73,6 +73,11 @@ private slots:
      *
      */
     void on_table_context_menu(const QPoint &pos);
+    /**
+     * @brief       弹出日志右键菜单
+     *
+     */
+    void on_log_context_menu(const QPoint &pos);
 
     // PluginManager 信号
     /**

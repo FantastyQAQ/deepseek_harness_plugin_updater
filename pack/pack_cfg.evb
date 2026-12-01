@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="windows-1252"?>
 <>
   <InputFile>E:\code\qt\deepseek_harness_plugin_updater\release\dsh_plugin_updater.exe</InputFile>
-  <OutputFile>E:\code\qt\deepseek_harness_plugin_updater\pack\dsh_plugin_updater_SV01.011.exe</OutputFile>
+  <OutputFile>E:\code\qt\deepseek_harness_plugin_updater\pack\dsh_plugin_updater_SV01.012.exe</OutputFile>
   <Files>
     <Enabled>True</Enabled>
     <DeleteExtractedOnExit>False</DeleteExtractedOnExit>
